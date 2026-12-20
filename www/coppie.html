@@ -31,11 +31,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 @media(prefers-reduced-motion:reduce){.tile{transition:none}.board.festive::before,.festa-label,.festa-dot{animation:none}.festa-dot{display:none}.board.festive::before{box-shadow:0 0 24px 5px #d7c4a333}}
 </style>
 <style>
-html[data-skin="spice"] {
-  --inchiostro:#381f17; --laguna:#90351e; --laguna2:#642512;
-  --cielo:#f7e3cb; --carta:#fff8e9; --limone:#efb437; --corallo:#df6942;
-  --line:#bd9475; --muted:#704635;
-  --bg:#321d17; --panel:#542c20; --text:#fff4dc; --accent:#ffc453;
+html[data-skin="spies"] {
+  --inchiostro:#201039; --laguna:#5522ad; --laguna2:#35156f;
+  --cielo:#efe6ff; --carta:#fffcff; --limone:#c0ff36; --corallo:#ff549e;
+  --line:#9476c0; --muted:#50376b;
+  --bg:#231040; --panel:#401879; --text:#ffffff; --accent:#c0ff36;}html[data-skin=spies] #appearance{background:linear-gradient(#ff94cb,#ff549e);color:#201039;box-shadow:inset 0 2px white,0 2px #35156f}html[data-skin=spies] [data-state=bad] .given{color:#35156f;
 }
 html[data-skin="elf"] {
   --inchiostro:#192f29; --laguna:#294f44; --laguna2:#18392f;
@@ -43,17 +43,17 @@ html[data-skin="elf"] {
   --line:#94afa3; --muted:#405e54;
   --bg:#132822; --panel:#28463d; --text:#f4f6eb; --accent:#c2dece;
 }
-html:is([data-skin="spice"],[data-skin="elf"]) {
+html:is([data-skin="spies"],[data-skin="elf"]) {
   --ink:var(--inchiostro); --green:var(--laguna); --paper:var(--carta);
   --sky:var(--cielo); --sun:var(--limone); --yellow:var(--limone); --coral:var(--corallo);
 }
-html:is([data-skin="spice"],[data-skin="elf"]) body {
+html:is([data-skin="spies"],[data-skin="elf"]) body {
   background:linear-gradient(var(--cielo),var(--carta));
 }
 .appearance{display:inline-flex;flex-direction:column;gap:3px;font:600 12px system-ui;vertical-align:middle}
 #appearance{width:auto;min-height:30px;padding:3px;border:1px solid currentColor;border-radius:8px;font:inherit;color:inherit;background:transparent}
 #appearance option{background:white;color:#222}
-header{flex-wrap:wrap}html[data-skin="spice"] body,html[data-skin="elf"] body{background:var(--bg);--muted:var(--text);--green:var(--accent)}
+header{flex-wrap:wrap}html[data-skin="spies"] body,html[data-skin="elf"] body{background:var(--bg);--muted:var(--text);--green:var(--accent)}
 </style>
 <script>
 (() => {
@@ -64,7 +64,7 @@ header{flex-wrap:wrap}html[data-skin="spice"] body,html[data-skin="elf"] body{ba
   function restore() {
     let saved = hub?.value;
     try { saved ||= localStorage.getItem(key); } catch {}
-    root.dataset.skin = ['spice','elf'].includes(saved) ? saved : 'laguna';
+    root.dataset.skin = ['spies','elf'].includes(saved) ? saved : 'laguna';
     const picker = document.getElementById('appearance');
     if (picker) picker.value = root.dataset.skin;
   }
@@ -88,7 +88,7 @@ header{flex-wrap:wrap}html[data-skin="spice"] body,html[data-skin="elf"] body{ba
 </head>
 <body>
 <main>
-<header><a href="index.html?v=61#coppie">← Carte</a><span class="deck" id="deck-count">18 ott · 81 carte</span><label class="appearance">Aspetto<select id="appearance"><option value="laguna">Laguna</option><option value="spice">Total Spice</option><option value="elf">Elfi</option></select></label></header>
+<header><a href="index.html?v=61#coppie">← Carte</a><span class="deck" id="deck-count">18 ott · 81 carte</span><label class="appearance">Aspetto<select id="appearance"><option value="laguna">Laguna</option><option value="spies">Spies</option><option value="elf">Elfi</option></select></label></header>
 <div class="eyebrow">Italiano in tasca · Coppie</div>
 <h1>Tocca le coppie.</h1>
 <p class="intro">Una frase o una parola e la sua traduzione. Cinque coppie, con calma.</p>

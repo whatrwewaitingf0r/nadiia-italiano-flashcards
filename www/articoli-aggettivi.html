@@ -17,11 +17,11 @@
 #speech-status{font-size:.78rem;line-height:1.4;margin:8px 0 0;min-height:1.4em}
 .back-link{display:inline-block;margin:0 0 12px;padding:10px 0;color:inherit;font-weight:700;min-height:44px;box-sizing:border-box}
 </style><style>
-html[data-skin="spice"] {
-  --inchiostro:#381f17; --laguna:#90351e; --laguna2:#642512;
-  --cielo:#f7e3cb; --carta:#fff8e9; --limone:#efb437; --corallo:#df6942;
-  --line:#bd9475; --muted:#704635;
-  --bg:#321d17; --panel:#542c20; --text:#fff4dc; --accent:#ffc453;
+html[data-skin="spies"] {
+  --inchiostro:#201039; --laguna:#5522ad; --laguna2:#35156f;
+  --cielo:#efe6ff; --carta:#fffcff; --limone:#c0ff36; --corallo:#ff549e;
+  --line:#9476c0; --muted:#50376b;
+  --bg:#231040; --panel:#401879; --text:#ffffff; --accent:#c0ff36;}html[data-skin=spies] #appearance{background:linear-gradient(#ff94cb,#ff549e);color:#201039;box-shadow:inset 0 2px white,0 2px #35156f}html[data-skin=spies] [data-state=bad] .given{color:#35156f;
 }
 html[data-skin="elf"] {
   --inchiostro:#192f29; --laguna:#294f44; --laguna2:#18392f;
@@ -29,11 +29,11 @@ html[data-skin="elf"] {
   --line:#94afa3; --muted:#405e54;
   --bg:#132822; --panel:#28463d; --text:#f4f6eb; --accent:#c2dece;
 }
-html:is([data-skin="spice"],[data-skin="elf"]) {
+html:is([data-skin="spies"],[data-skin="elf"]) {
   --ink:var(--inchiostro); --green:var(--laguna); --paper:var(--carta);
   --sky:var(--cielo); --sun:var(--limone); --yellow:var(--limone); --coral:var(--corallo);
 }
-html:is([data-skin="spice"],[data-skin="elf"]) body {
+html:is([data-skin="spies"],[data-skin="elf"]) body {
   background:linear-gradient(var(--cielo),var(--carta));
 }
 .appearance{display:inline-flex;flex-direction:column;gap:3px;font:600 12px system-ui;vertical-align:middle}
@@ -50,7 +50,7 @@ html:is([data-skin="spice"],[data-skin="elf"]) body {
   function restore() {
     let saved = hub?.value;
     try { saved ||= localStorage.getItem(key); } catch {}
-    root.dataset.skin = ['spice','elf'].includes(saved) ? saved : 'laguna';
+    root.dataset.skin = ['spies','elf'].includes(saved) ? saved : 'laguna';
     const picker = document.getElementById('appearance');
     if (picker) picker.value = root.dataset.skin;
   }
@@ -73,7 +73,7 @@ html:is([data-skin="spice"],[data-skin="elf"]) body {
 </script>
 </head><body><main>
 <a class="back-link" href="index.html?v=48" target="_top">« Tutte le schede</a>
-<header><label class="appearance">Aspetto<select id="appearance"><option value="laguna">Laguna</option><option value="spice">Total Spice</option><option value="elf">Elfi</option></select></label><div class="eyebrow">Italiano in tasca · Nadiia · v48</div><h1>Tre interruttori.<br>Una frase intera.</h1><p>Articolo + nome + aggettivo. Completa le forme o correggi l’accordo: piccoli passi, frasi vere.</p></header>
+<header><label class="appearance">Aspetto<select id="appearance"><option value="laguna">Laguna</option><option value="spies">Spies</option><option value="elf">Elfi</option></select></label><div class="eyebrow">Italiano in tasca · Nadiia · v48</div><h1>Tre interruttori.<br>Una frase intera.</h1><p>Articolo + nome + aggettivo. Completa le forme o correggi l’accordo: piccoli passi, frasi vere.</p></header>
 <div class="layout"><aside class="rules"><h2>La concordanza è una tabella.<br>Non è un calcolo.</h2><div class="switch"><b>1</b><div><b>Genere</b><br>Maschile o femminile: il problema, la mano, la foto.</div></div><div class="switch"><b>2</b><div><b>Numero</b><br>Singolare o plurale: l’amico alto → gli amici alti.</div></div><div class="switch"><b>3</b><div><b>Classe dell’articolo</b><br>il / lo / l’ · i / gli<br>la / l’ · le<br>Guarda il suono subito dopo l’articolo.</div></div>
 <details><summary>La tabella degli aggettivi</summary><table><thead><tr><th></th><th>m.</th><th>f.</th></tr></thead><tbody><tr><td>Singolare</td><td>alto</td><td>alta</td></tr><tr><td>Plurale</td><td>alti</td><td>alte</td></tr><tr><td>Singolare in -e</td><td>felice</td><td>felice</td></tr><tr><td>Plurale in -i</td><td>felici</td><td>felici</td></tr></tbody></table><p>bianco → bianchi / bianche<br>lungo → lunghi / lunghe</p></details>
 <details><summary>Prima del nome: bello e buono</summary><p>il bel libro · i bei libri<br>il bell’amico · i begli amici<br>il bello studente · i begli studenti<br>la bella casa · le belle case<br>un buon amico · un buono studente<br>una buona amica (anche: una buon’amica)</p><p>Dopo il nome: il libro bello, i libri belli. L’articolo cambia se l’aggettivo viene prima: <b>lo studente → il bravo studente</b>.</p></details>
