@@ -30,10 +30,65 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 @media(max-height:740px){header{margin-bottom:17px}.intro{margin-bottom:15px}.tile{min-height:60px}.column{gap:9px}#feedback{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}.board.festive::before,.festa-label,.festa-dot{animation:none}.festa-dot{display:none}.board.festive::before{box-shadow:0 0 24px 5px #d7c4a333}}
 </style>
+<style>
+html[data-skin="spice"] {
+  --inchiostro:#381f17; --laguna:#90351e; --laguna2:#642512;
+  --cielo:#f7e3cb; --carta:#fff8e9; --limone:#efb437; --corallo:#df6942;
+  --line:#bd9475; --muted:#704635;
+  --bg:#321d17; --panel:#542c20; --text:#fff4dc; --accent:#ffc453;
+}
+html[data-skin="elf"] {
+  --inchiostro:#192f29; --laguna:#294f44; --laguna2:#18392f;
+  --cielo:#d9e6df; --carta:#faf9ef; --limone:#c2dece; --corallo:#86b3aa;
+  --line:#94afa3; --muted:#405e54;
+  --bg:#132822; --panel:#28463d; --text:#f4f6eb; --accent:#c2dece;
+}
+html:is([data-skin="spice"],[data-skin="elf"]) {
+  --ink:var(--inchiostro); --green:var(--laguna); --paper:var(--carta);
+  --sky:var(--cielo); --sun:var(--limone); --yellow:var(--limone); --coral:var(--corallo);
+}
+html:is([data-skin="spice"],[data-skin="elf"]) body {
+  background:linear-gradient(var(--cielo),var(--carta));
+}
+.appearance{display:inline-flex;flex-direction:column;gap:3px;font:600 12px system-ui;vertical-align:middle}
+#appearance{width:auto;min-height:30px;padding:3px;border:1px solid currentColor;border-radius:8px;font:inherit;color:inherit;background:transparent}
+#appearance option{background:white;color:#222}
+header{flex-wrap:wrap}html[data-skin="spice"] body,html[data-skin="elf"] body{background:var(--bg);--muted:var(--text);--green:var(--accent)}
+</style>
+<script>
+(() => {
+  const key = 'nadiia-skin';
+  const root = document.documentElement;
+  let hub;
+  try { if (parent !== window) hub = parent.document.getElementById('appearance'); } catch {}
+  function restore() {
+    let saved = hub?.value;
+    try { saved ||= localStorage.getItem(key); } catch {}
+    root.dataset.skin = ['spice','elf'].includes(saved) ? saved : 'laguna';
+    const picker = document.getElementById('appearance');
+    if (picker) picker.value = root.dataset.skin;
+  }
+  restore();
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('storage', restore);
+  window.addEventListener('skinchange', restore);
+  document.addEventListener('DOMContentLoaded', () => {
+    const picker = document.getElementById('appearance');
+    picker.value = root.dataset.skin;
+    if (hub) picker.parentElement.remove();
+    picker.addEventListener('change', () => {
+      root.dataset.skin = picker.value;
+      try { localStorage.setItem(key, picker.value); } catch {}
+      document.querySelectorAll('iframe').forEach(frame =>
+        frame.contentWindow.dispatchEvent(new Event('skinchange')));
+    });
+  });
+})();
+</script>
 </head>
 <body>
 <main>
-<header><a href="index.html?v=61#coppie">← Carte</a><span class="deck" id="deck-count">18 ott · 81 carte</span></header>
+<header><a href="index.html?v=61#coppie">← Carte</a><span class="deck" id="deck-count">18 ott · 81 carte</span><label class="appearance">Aspetto<select id="appearance"><option value="laguna">Laguna</option><option value="spice">Total Spice</option><option value="elf">Elfi</option></select></label></header>
 <div class="eyebrow">Italiano in tasca · Coppie</div>
 <h1>Tocca le coppie.</h1>
 <p class="intro">Una frase o una parola e la sua traduzione. Cinque coppie, con calma.</p>
